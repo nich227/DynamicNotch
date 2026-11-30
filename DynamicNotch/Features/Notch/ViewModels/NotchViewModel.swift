@@ -22,6 +22,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
     @Published private(set) var dynamicIslandTopOffset = NotchGeometryCoordinator.defaultDynamicIslandTopOffset
     @Published private(set) var collapseHeightBoost: CGFloat = 0
     @Published private(set) var collapseScale: CGFloat = 1.0
+    @Published private(set) var horizontalShakeOffset: CGFloat = 0
 
     @Published var isLocked = false
     @Published var isHoveringScrollableContent = false
@@ -45,6 +46,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
 
     private let settings: NotchSettingsProviding
     private let engine: NotchEngine
+    private let faceIDService: FaceIDService
     private let screenMetricsProvider: (any NotchSettingsProviding) -> NotchScreenMetrics?
 
     private var cancellables = Set<AnyCancellable>()
@@ -307,6 +309,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
         hideDelay: TimeInterval? = nil,
         queueDelay: TimeInterval? = nil,
         engine: NotchEngine? = nil,
+        faceIDService: FaceIDService? = nil,
         gestureCoordinator: GestureCoordinator? = nil,
         geometryCoordinator: NotchGeometryCoordinator? = nil,
         expansionCoordinator: NotchExpansionCoordinator? = nil,
@@ -314,6 +317,7 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
         screenMetricsProvider: (((any NotchSettingsProviding) -> NotchScreenMetrics?))? = nil
     ) {
         self.settings = settings
+        self.faceIDService = faceIDService ?? .shared
         self.gestureCoordinator = gestureCoordinator ?? GestureCoordinator()
         let resolvedEngine = engine ?? NotchEngine(
             animations: {
@@ -368,6 +372,10 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
     }
 
     // MARK: - Effects & Animations
+    func shakeNotch(amplitude: CGFloat = 14.0, stepDuration: TimeInterval = 0.1) {
+        geometryCoordinator.triggerHorizontalShake(amplitude: amplitude, stepDuration: stepDuration)
+    }
+
     func pulseNotch(widthOffset: CGFloat = 30.0, heightOffset: CGFloat = 10.0) {
         effectsCoordinator.pulseNotch(widthOffset: widthOffset, heightOffset: heightOffset)
     }
@@ -557,6 +565,18 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
             .dropFirst()
             .assign(to: &$collapseScale)
 
+        geometryCoordinator.$horizontalShakeOffset
+            .dropFirst()
+            .assign(to: &$horizontalShakeOffset)
+
+        faceIDService.$state
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] faceIDState in
+                guard faceIDState.isFailed else { return }
+                self?.shakeNotch()
+            }
+            .store(in: &cancellables)
 
         expansionCoordinator.$isExpandingLiveActivityTransition
             .dropFirst()
@@ -606,7 +626,6 @@ final class NotchViewModel: ObservableObject, NotchCommandDispatching {
                     resetAfter: self.animations.transitionDelay,
                     animation: self.animations.collapseLiveActivity
                 )
-
 
                 self.geometryCoordinator.scheduleStagedHeightUpdate(
                     to: newModel.size.height,
