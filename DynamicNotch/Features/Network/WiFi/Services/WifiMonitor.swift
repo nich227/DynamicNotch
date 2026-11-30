@@ -8,17 +8,15 @@
 import Foundation
 import Network
 import CoreWLAN
-import SystemConfiguration
 
 final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
     private let monitor = NWPathMonitor()
     private let queue = DispatchQueue(label: "WifiMonitorQueue")
     private let hotspotBatteryMonitor = HotspotBatteryMonitor.shared
     
-    var onStatusChange: ((_ wifi: Bool, _ hotspot: Bool, _ vpn: Bool) -> Void)?
+    var onStatusChange: ((_ wifi: Bool, _ hotspot: Bool) -> Void)?
     var onHotspotBatteryChange: ((Int) -> Void)?
     private(set) var currentWiFiName: String?
-    private(set) var currentVPNName: String?
     private(set) var isInternetAvailable = true
     private(set) var currentWiFiSignalLevel: Double = 1
     var currentHotspotBatteryLevel: Int? {
@@ -66,21 +64,14 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
             hotspotBatteryMonitor.resetBatteryLevel()
         }
         
-        let isVpn = hasInternetConnection && path.availableInterfaces.contains { interface in
-            let name = interface.name.lowercased()
-            return name.hasPrefix("utun") || name.hasPrefix("ipsec") || name.hasPrefix("ppp")
-        }
-
         let wifiName = resolveWiFiName(isConnected: isWifi && !isHotspot)
         let wifiSignalLevel = resolveWiFiSignalLevel(isConnected: isWifi && !isHotspot)
-        let vpnName = resolveVPNName(isConnected: isVpn)
 
         DispatchQueue.main.async {
             self.currentWiFiName = wifiName
             self.currentWiFiSignalLevel = wifiSignalLevel
-            self.currentVPNName = vpnName
             self.isInternetAvailable = hasInternetConnection
-            self.onStatusChange?(isWifi && !isHotspot, isHotspot, isVpn)
+            self.onStatusChange?(isWifi && !isHotspot, isHotspot)
         }
     }
 
@@ -172,68 +163,4 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
         let name = CWWiFiClient.shared().interface()?.ssid()?.trimmingCharacters(in: .whitespacesAndNewlines)
         return name?.isEmpty == false ? name : nil
     }
-
-    private func resolveVPNName(isConnected: Bool) -> String? {
-        guard isConnected else { return nil }
-        guard let store = SCDynamicStoreCreate(nil, "DynamicNotch.WifiMonitor" as CFString, nil, nil),
-              let preferences = SCPreferencesCreate(nil, "DynamicNotch.WifiMonitor" as CFString, nil),
-              let services = SCNetworkServiceCopyAll(preferences) as? [SCNetworkService] else {
-            return nil
-        }
-
-        let activeServiceIDs = activeVPNServiceIDs(from: store)
-        let activeServices = services.filter { service in
-            guard let serviceID = SCNetworkServiceGetServiceID(service) as String? else {
-                return false
-            }
-
-            return activeServiceIDs.contains(serviceID)
-        }
-
-        if let displayName = activeServices
-            .compactMap(serviceDisplayName(for:))
-            .first(where: { !$0.isEmpty }) {
-            return displayName
-        }
-
-        return nil
-    }
-
-    private func activeVPNServiceIDs(from store: SCDynamicStore) -> Set<String> {
-        let patterns = [
-            "State:/Network/Service/.*/PPP",
-            "State:/Network/Service/.*/IPSec",
-            "State:/Network/Service/.*/VPN"
-        ]
-
-        return patterns.reduce(into: Set<String>()) { result, pattern in
-            guard let keys = SCDynamicStoreCopyKeyList(store, pattern as CFString) as? [String] else {
-                return
-            }
-
-            for key in keys {
-                guard let serviceID = extractServiceID(from: key) else {
-                    continue
-                }
-
-                result.insert(serviceID)
-            }
-        }
-    }
-
-    private func extractServiceID(from key: String) -> String? {
-        let components = key.split(separator: "/")
-        guard let serviceIndex = components.firstIndex(of: "Service"),
-              components.indices.contains(serviceIndex + 1) else {
-            return nil
-        }
-
-        return String(components[serviceIndex + 1])
-    }
-
-    private func serviceDisplayName(for service: SCNetworkService) -> String? {
-        let name = (SCNetworkServiceGetName(service) as String?)?.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name?.isEmpty == false ? name : nil
-    }
 }
-

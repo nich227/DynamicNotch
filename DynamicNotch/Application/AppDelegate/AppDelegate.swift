@@ -31,7 +31,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var powerViewModel: PowerViewModel { container.powerViewModel }
     var bluetoothViewModel: BluetoothViewModel { container.bluetoothViewModel }
     var wifiViewModel: WifiViewModel { container.wifiViewModel }
-    var vpnViewModel: VpnViewModel { container.vpnViewModel }
     var focusViewModel: FocusViewModel { container.focusViewModel }
     
     var window: OverlayPanelWindow!

@@ -67,10 +67,9 @@ final class FakePowerStateProvider: PowerStateProviding {
 }
 
 final class FakeWifiMonitor: WifiMonitoring {
-    var onStatusChange: ((_ wifi: Bool, _ hotspot: Bool, _ vpn: Bool) -> Void)?
+    var onStatusChange: ((_ wifi: Bool, _ hotspot: Bool) -> Void)?
     var onHotspotBatteryChange: ((Int) -> Void)?
     var currentWiFiName: String?
-    var currentVPNName: String?
     var currentWiFiSignalLevel: Double = 0.0
     var currentHotspotBatteryLevel: Int?
     var isInternetAvailable = true
@@ -89,15 +88,12 @@ final class FakeWifiMonitor: WifiMonitoring {
     func send(
         wifi: Bool,
         hotspot: Bool,
-        vpn: Bool,
         wifiName: String? = nil,
-        vpnName: String? = nil,
         internetAvailable: Bool = true
     ) {
         currentWiFiName = wifiName
-        currentVPNName = vpnName
         isInternetAvailable = internetAvailable
-        onStatusChange?(wifi, hotspot, vpn)
+        onStatusChange?(wifi, hotspot)
     }
 }
 

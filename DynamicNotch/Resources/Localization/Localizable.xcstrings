@@ -1120,17 +1120,6 @@
         }
       }
     },
-    "No VPN configurations found on this Mac. Please add a VPN connection in System Settings -> VPN first.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No VPN configurations found on this Mac. Add a VPN connection in System Settings > VPN first."
-          }
-        }
-      }
-    },
     "Notch Height Changed": {
       "extractionState": "manual",
       "localizations": {
@@ -1912,28 +1901,6 @@
         }
       }
     },
-    "notch.vpn.connectedTime": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected (%@)"
-          }
-        }
-      }
-    },
-    "notch.vpn.ip": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IP:"
-          }
-        }
-      }
-    },
     "notch.wifi.connectPrompt": {
       "extractionState": "manual",
       "localizations": {
@@ -2172,17 +2139,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screen Recording Stopped"
-          }
-        }
-      }
-    },
-    "Select the VPN connection that you want to control from the notch.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select the VPN connection that you want to control from the notch."
           }
         }
       }
@@ -4794,28 +4750,6 @@
         }
       }
     },
-    "settings.homePage.pages.vpn.subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage VPN connections."
-          }
-        }
-      }
-    },
-    "settings.homePage.pages.vpn.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN"
-          }
-        }
-      }
-    },
     "settings.homePage.preview.startCamera": {
       "extractionState": "manual",
       "localizations": {
@@ -6301,28 +6235,6 @@
         }
       }
     },
-    "settings.network.vpnLiveActivity.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a live activity while a VPN is connected."
-          }
-        }
-      }
-    },
-    "settings.network.vpnLiveActivity.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN live activity"
-          }
-        }
-      }
-    },
     "settings.notch.animation.navTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -6913,17 +6825,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tray"
-          }
-        }
-      }
-    },
-    "settings.notch.priorities.row.vpn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN"
           }
         }
       }
@@ -8342,7 +8243,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wi-Fi and VPN activity."
+            "value": "Wi-Fi and Personal Hotspot activity."
           }
         }
       }
@@ -8508,28 +8409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timer"
-          }
-        }
-      }
-    },
-    "settings.section.vpn.subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select the preferred VPN connection and configure behavior."
-          }
-        }
-      }
-    },
-    "settings.section.vpn.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN"
           }
         }
       }
@@ -8882,182 +8761,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check now"
-          }
-        }
-      }
-    },
-    "settings.vpn.appearanceStyle.compact": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compact"
-          }
-        }
-      }
-    },
-    "settings.vpn.appearanceStyle.detailed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detailed"
-          }
-        }
-      }
-    },
-    "settings.vpn.card.activity": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN activity"
-          }
-        }
-      }
-    },
-    "settings.vpn.card.appearance": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN appearance"
-          }
-        }
-      }
-    },
-    "settings.vpn.card.duration": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN duration"
-          }
-        }
-      }
-    },
-    "settings.vpn.card.preferred": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preferred VPN"
-          }
-        }
-      }
-    },
-    "settings.vpn.disconnectedActivity.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN disconnected temporary activity"
-          }
-        }
-      }
-    },
-    "settings.vpn.disconnectedActivity2.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a short notification when a VPN connection becomes inactive."
-          }
-        }
-      }
-    },
-    "settings.vpn.disconnectedDuration.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN disconnected duration"
-          }
-        }
-      }
-    },
-    "settings.vpn.disconnectedDuration2.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose how long the VPN disconnection notification stays visible."
-          }
-        }
-      }
-    },
-    "settings.vpn.duration.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN duration"
-          }
-        }
-      }
-    },
-    "settings.vpn.duration2.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose how long the VPN connection notification stays visible."
-          }
-        }
-      }
-    },
-    "settings.vpn.style.headerDesc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose whether the VPN activity stays compact or shows tunnel details."
-          }
-        }
-      }
-    },
-    "settings.vpn.style.headerTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN style"
-          }
-        }
-      }
-    },
-    "settings.vpn.temporaryActivity.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN temporary activity"
-          }
-        }
-      }
-    },
-    "settings.vpn.temporaryActivity2.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a short notification when a VPN connection becomes active."
           }
         }
       }
@@ -9436,28 +9139,6 @@
         }
       }
     },
-    "Show the VPN disconnected notification with sample tunnel data.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show the VPN disconnected notification with sample tunnel data."
-          }
-        }
-      }
-    },
-    "Show the VPN notification with sample tunnel data.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show the VPN notification with sample tunnel data."
-          }
-        }
-      }
-    },
     "Show the width resize helper using the current settings.": {
       "extractionState": "manual",
       "localizations": {
@@ -9666,28 +9347,6 @@
         }
       }
     },
-    "VPN Connected": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN Connected"
-          }
-        }
-      }
-    },
-    "VPN Disconnected": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VPN Disconnected"
-          }
-        }
-      }
-    },
     "Wi-Fi Connected": {
       "extractionState": "manual",
       "localizations": {
@@ -9695,17 +9354,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi Connected"
-          }
-        }
-      }
-    },
-    "WireGuard VPN": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WireGuard VPN"
           }
         }
       }

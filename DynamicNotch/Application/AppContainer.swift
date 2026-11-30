@@ -9,7 +9,6 @@ final class AppContainer {
     let fileTrayViewModel = FileTrayViewModel()
     let settingsViewModel: SettingsViewModel
     let wifiViewModel: WifiViewModel
-    let vpnViewModel: VpnViewModel
     let localTimerViewModel = LocalTimerViewModel()
     let calendarViewModel = CalendarViewModel()
     let screenshotViewModel = ScreenshotViewModel()
@@ -71,7 +70,6 @@ final class AppContainer {
         let isRunningTests = isRunningTests ?? AppEnvironment.isRunningTests
         self.settingsViewModel = SettingsViewModel()
         self.wifiViewModel = WifiViewModel(settings: settingsViewModel.connectivity)
-        self.vpnViewModel = VpnViewModel(settings: settingsViewModel.connectivity)
         self.powerViewModel = PowerViewModel(
             powerService: powerService,
             batterySettings: settingsViewModel.battery

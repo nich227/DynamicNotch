@@ -14,7 +14,7 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: false, hotspot: true, vpn: false)
+        monitor.send(wifi: false, hotspot: true)
 
         XCTAssertEqual(viewModel.wifiEvent, .hotspotActive)
         XCTAssertTrue(viewModel.hotspotActive)
@@ -24,18 +24,18 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: false, hotspot: false, vpn: false)
+        monitor.send(wifi: false, hotspot: false)
 
         viewModel.wifiEvent = nil
-        monitor.send(wifi: true, hotspot: false, vpn: false)
+        monitor.send(wifi: true, hotspot: false)
         XCTAssertNil(viewModel.wifiEvent)
 
         viewModel.wifiEvent = nil
-        monitor.send(wifi: false, hotspot: true, vpn: false)
+        monitor.send(wifi: false, hotspot: true)
         XCTAssertEqual(viewModel.wifiEvent, .hotspotActive)
 
         viewModel.wifiEvent = nil
-        monitor.send(wifi: false, hotspot: false, vpn: false)
+        monitor.send(wifi: false, hotspot: false)
         XCTAssertEqual(viewModel.wifiEvent, .hotspotHide)
     }
 
@@ -43,13 +43,13 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: false, hotspot: true, vpn: false)
+        monitor.send(wifi: false, hotspot: true)
         XCTAssertEqual(viewModel.wifiEvent, .hotspotActive)
         XCTAssertTrue(viewModel.hotspotActive)
         XCTAssertFalse(viewModel.wifiConnected)
 
         viewModel.wifiEvent = nil
-        monitor.send(wifi: true, hotspot: false, vpn: false, wifiName: "Home Wi-Fi")
+        monitor.send(wifi: true, hotspot: false, wifiName: "Home Wi-Fi")
 
         XCTAssertEqual(viewModel.wifiEvent, .hotspotHide)
         XCTAssertFalse(viewModel.hotspotActive)
@@ -61,17 +61,16 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: false, hotspot: false, vpn: false)
+        monitor.send(wifi: false, hotspot: false)
         monitor.send(
             wifi: true,
             hotspot: false,
-            vpn: false,
             wifiName: "Office Wi-Fi"
         )
 
         XCTAssertEqual(viewModel.wifiName, "Office Wi-Fi")
 
-        monitor.send(wifi: false, hotspot: false, vpn: false)
+        monitor.send(wifi: false, hotspot: false)
 
         XCTAssertEqual(viewModel.wifiName, "")
     }
@@ -80,10 +79,10 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: true, hotspot: false, vpn: false, internetAvailable: true)
+        monitor.send(wifi: true, hotspot: false, internetAvailable: true)
 
         viewModel.wifiEvent = nil
-        monitor.send(wifi: false, hotspot: false, vpn: false, internetAvailable: false)
+        monitor.send(wifi: false, hotspot: false, internetAvailable: false)
 
         XCTAssertEqual(viewModel.wifiEvent, .noInternetConnection)
         XCTAssertFalse(viewModel.isInternetAvailable)
@@ -95,7 +94,7 @@ final class WifiViewModelIntegrationTests: XCTestCase {
         let monitor = FakeWifiMonitor()
         let viewModel = makeViewModel(monitor: monitor)
 
-        monitor.send(wifi: false, hotspot: false, vpn: false, internetAvailable: false)
+        monitor.send(wifi: false, hotspot: false, internetAvailable: false)
 
         XCTAssertNil(viewModel.wifiEvent)
         XCTAssertFalse(viewModel.isInternetAvailable)

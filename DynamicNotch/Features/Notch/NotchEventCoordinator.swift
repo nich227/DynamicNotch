@@ -45,7 +45,6 @@ final class NotchEventCoordinator: ObservableObject {
             bluetoothViewModel: container.bluetoothViewModel,
             powerService: container.powerService,
             wifiViewModel: container.wifiViewModel,
-            vpnViewModel: container.vpnViewModel,
             airDropViewModel: container.airDropViewModel,
             fileTrayViewModel: container.fileTrayViewModel,
             settingsViewModel: container.settingsViewModel,
@@ -68,7 +67,6 @@ final class NotchEventCoordinator: ObservableObject {
         bluetoothViewModel: BluetoothViewModel,
         powerService: PowerService,
         wifiViewModel: WifiViewModel,
-        vpnViewModel: VpnViewModel,
         airDropViewModel: AirDropNotchViewModel,
         fileTrayViewModel: FileTrayViewModel,
         settingsViewModel: SettingsViewModel,
@@ -104,7 +102,6 @@ final class NotchEventCoordinator: ObservableObject {
             notchViewModel: notchViewModel,
             bluetoothViewModel: bluetoothViewModel,
             wifiViewModel: wifiViewModel,
-            vpnViewModel: vpnViewModel,
             settingsViewModel: settingsViewModel,
             wifiEventDelay: wifiEventDelay
         )
@@ -181,7 +178,6 @@ final class NotchEventCoordinator: ObservableObject {
             focusViewModel: focusViewModel,
             bluetoothViewModel: bluetoothViewModel,
             wifiViewModel: wifiViewModel,
-            vpnViewModel: vpnViewModel,
             airDropViewModel: airDropViewModel,
             nowPlayingViewModel: nowPlayingViewModel,
             timerViewModel: timerViewModel,
@@ -193,7 +189,6 @@ final class NotchEventCoordinator: ObservableObject {
             settingsViewModel: settingsViewModel,
             notchViewModel: notchViewModel,
             wifiViewModel: wifiViewModel,
-            vpnViewModel: vpnViewModel,
             nowPlayingViewModel: nowPlayingViewModel,
             timerViewModel: timerViewModel,
             localTimerViewModel: localTimerViewModel,
@@ -273,11 +268,6 @@ final class NotchEventCoordinator: ObservableObject {
         connectivityHandler.handleWifi(event)
     }
 
-    func handleVpnEvent(_ event: VpnEvent) {
-        guard !isOnboardingActive else { return }
-        connectivityHandler.handleVpn(event)
-    }
-
     func handleSoftwareUpdateEvent(_ event: SoftwareUpdateEvent) {
         guard !isOnboardingActive else { return }
         softwareUpdateHandler.handleSoftwareUpdate(event)
@@ -330,7 +320,6 @@ final class NotchEventCoordinator: ObservableObject {
         focusViewModel: FocusViewModel?,
         bluetoothViewModel: BluetoothViewModel,
         wifiViewModel: WifiViewModel,
-        vpnViewModel: VpnViewModel,
         airDropViewModel: AirDropNotchViewModel,
         nowPlayingViewModel: NowPlayingViewModel,
         timerViewModel: TimerViewModel,
@@ -352,19 +341,6 @@ final class NotchEventCoordinator: ObservableObject {
         wifiViewModel.$wifiEvent.compactMap { $0 }
             .sink { [weak self] event in
                 self?.handleWifiEvent(event)
-            }
-            .store(in: &cancellables)
-
-        vpnViewModel.$vpnEvent.compactMap { $0 }
-            .sink { [weak self] event in
-                self?.handleVpnEvent(event)
-            }
-            .store(in: &cancellables)
-
-        vpnViewModel.$isSystemSettingsVpnOpen
-            .removeDuplicates()
-            .sink { [weak self] isOpen in
-                self?.settingsViewModel.isVpnSettingsTabActive = isOpen
             }
             .store(in: &cancellables)
 

@@ -13,7 +13,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         case bluetooth
         case network
         static var wifi: ResetGroup { .network }
-        static var vpn: ResetGroup { .network }
         case battery
         case hud
         case lockScreen
@@ -26,7 +25,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
 
     enum LiveActivityPreference {
         case hotspot
-        case vpn
         case focus
         case nowPlaying
         case lockScreen
@@ -41,8 +39,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         case lowPower
         case fullPower
         case bluetooth
-        case vpn
-        case vpnDisconnected
         case focusOn
         case focusOff
         case notchSize
@@ -249,13 +245,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         set { connectivity.isHotspotLiveActivityEnabled = newValue }
     }
 
-    var isVpnLiveActivityEnabled: Bool {
-        get { connectivity.isVpnLiveActivityEnabled }
-        set { connectivity.isVpnLiveActivityEnabled = newValue }
-    }
-
-    @Published var isVpnSettingsTabActive: Bool = false
-
     var isFocusLiveActivityEnabled: Bool {
         get { connectivity.isFocusLiveActivityEnabled }
         set { connectivity.isFocusLiveActivityEnabled = newValue }
@@ -321,16 +310,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         set { connectivity.isBluetoothTemporaryActivityEnabled = newValue }
     }
 
-    var isVpnTemporaryActivityEnabled: Bool {
-        get { connectivity.isVpnTemporaryActivityEnabled }
-        set { connectivity.isVpnTemporaryActivityEnabled = newValue }
-    }
-
-    var isVpnDisconnectedTemporaryActivityEnabled: Bool {
-        get { connectivity.isVpnDisconnectedTemporaryActivityEnabled }
-        set { connectivity.isVpnDisconnectedTemporaryActivityEnabled = newValue }
-    }
-
     var isNoInternetTemporaryActivityEnabled: Bool {
         get { connectivity.isNoInternetTemporaryActivityEnabled }
         set { connectivity.isNoInternetTemporaryActivityEnabled = newValue }
@@ -345,8 +324,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         switch preference {
         case .hotspot:
             return connectivity.isHotspotLiveActivityEnabled
-        case .vpn:
-            return connectivity.isVpnLiveActivityEnabled
         case .focus:
             return connectivity.isFocusLiveActivityEnabled
         case .nowPlaying:
@@ -385,10 +362,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
             return battery.isFullPowerTemporaryActivityEnabled
         case .bluetooth:
             return connectivity.isBluetoothTemporaryActivityEnabled
-        case .vpn:
-            return connectivity.isVpnTemporaryActivityEnabled
-        case .vpnDisconnected:
-            return connectivity.isVpnDisconnectedTemporaryActivityEnabled
         case .focusOn:
             return connectivity.isFocusOnAutoHideEnabled
         case .focusOff:
@@ -408,10 +381,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
             return scaledTemporaryActivityDuration(TimeInterval(battery.fullPowerTemporaryActivityDuration))
         case .bluetooth:
             return scaledTemporaryActivityDuration(TimeInterval(connectivity.bluetoothTemporaryActivityDuration))
-        case .vpn:
-            return scaledTemporaryActivityDuration(TimeInterval(connectivity.vpnTemporaryActivityDuration))
-        case .vpnDisconnected:
-            return scaledTemporaryActivityDuration(TimeInterval(connectivity.vpnDisconnectedTemporaryActivityDuration))
         case .focusOn:
             return scaledTemporaryActivityDuration(TimeInterval(connectivity.focusOnTemporaryActivityDuration))
         case .focusOff:
@@ -460,7 +429,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
             connectivity.resetBluetooth()
         case .network:
             connectivity.resetWifi()
-            connectivity.resetVpn()
         case .battery:
             battery.reset()
         case .hud:

@@ -53,7 +53,7 @@ final class WifiViewModel: ObservableObject {
     }
 
     private func setupMonitoring() {
-        monitor.onStatusChange = { [weak self] wifi, hotspot, _ in
+        monitor.onStatusChange = { [weak self] wifi, hotspot in
             guard let self = self else { return }
 
             let nextWiFiName = (wifi && !hotspot) ? (self.monitor.currentWiFiName ?? "") : ""

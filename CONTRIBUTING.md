@@ -100,7 +100,7 @@ DynamicNotch/
 │   ├── Bluetooth/      # Bluetooth accessory connect/disconnect indicators
 │   ├── NowPlaying/     # Now Playing media player controls, audio visualizer, lyrics
 │   ├── Settings/       # User preferences window, customize sizes, styles
-│   └── ...             # Other modules (Timer, Wifi, Focus, VPN, etc.)
+│   └── ...             # Other modules (Timer, Wifi, Focus, etc.)
 ├── Shared/             # Global extensions, UI utilities, standard models
 └── Resources/          # Assets, Lottie files, localizations, and application icons
 ```

@@ -7,7 +7,6 @@ private struct SettingsRootDebugDependencies {
     let bluetoothViewModel: BluetoothViewModel
     let powerService: PowerService
     let wifiViewModel: WifiViewModel
-    let vpnViewModel: VpnViewModel
     let nowPlayingViewModel: NowPlayingViewModel
     let lockScreenManager: LockScreenManager
     let timerViewModel: TimerViewModel
@@ -21,7 +20,6 @@ extension SettingsRootViewModel {
         bluetoothViewModel: BluetoothViewModel?,
         powerService: PowerService?,
         wifiViewModel: WifiViewModel?,
-        vpnViewModel: VpnViewModel?,
         nowPlayingViewModel: NowPlayingViewModel?,
         timerViewModel: TimerViewModel?,
         lockScreenManager: LockScreenManager?,
@@ -35,7 +33,6 @@ extension SettingsRootViewModel {
             bluetoothViewModel: bluetoothViewModel,
             powerService: powerService,
             wifiViewModel: wifiViewModel,
-            vpnViewModel: vpnViewModel,
             nowPlayingViewModel: nowPlayingViewModel,
             timerViewModel: timerViewModel,
             lockScreenManager: lockScreenManager,
@@ -49,7 +46,6 @@ extension SettingsRootViewModel {
             bluetoothViewModel: dependencies.bluetoothViewModel,
             powerService: dependencies.powerService,
             wifiViewModel: dependencies.wifiViewModel,
-            vpnViewModel: dependencies.vpnViewModel,
             timerViewModel: dependencies.timerViewModel,
             settingsViewModel: settingsViewModel,
             nowPlayingViewModel: dependencies.nowPlayingViewModel,
@@ -64,7 +60,6 @@ extension SettingsRootViewModel {
         bluetoothViewModel: BluetoothViewModel?,
         powerService: PowerService?,
         wifiViewModel: WifiViewModel?,
-        vpnViewModel: VpnViewModel?,
         nowPlayingViewModel: NowPlayingViewModel?,
         timerViewModel: TimerViewModel?,
         lockScreenManager: LockScreenManager?,
@@ -77,9 +72,6 @@ extension SettingsRootViewModel {
         let resolvedBluetoothViewModel = bluetoothViewModel ?? BluetoothViewModel()
         let resolvedPowerService = powerService ?? PowerService(startMonitoring: false)
         let resolvedWifiViewModel = wifiViewModel ?? WifiViewModel(
-            settings: settingsViewModel.connectivity
-        )
-        let resolvedVpnViewModel = vpnViewModel ?? VpnViewModel(
             settings: settingsViewModel.connectivity
         )
         let resolvedAirDropViewModel = AirDropNotchViewModel()
@@ -105,7 +97,6 @@ extension SettingsRootViewModel {
             bluetoothViewModel: resolvedBluetoothViewModel,
             powerService: resolvedPowerService,
             wifiViewModel: resolvedWifiViewModel,
-            vpnViewModel: resolvedVpnViewModel,
             airDropViewModel: resolvedAirDropViewModel,
             fileTrayViewModel: resolvedFileTrayViewModel,
             settingsViewModel: settingsViewModel,
@@ -124,7 +115,6 @@ extension SettingsRootViewModel {
             bluetoothViewModel: resolvedBluetoothViewModel,
             powerService: resolvedPowerService,
             wifiViewModel: resolvedWifiViewModel,
-            vpnViewModel: resolvedVpnViewModel,
             nowPlayingViewModel: resolvedNowPlayingViewModel,
             lockScreenManager: resolvedLockScreenManager,
             timerViewModel: resolvedTimerViewModel

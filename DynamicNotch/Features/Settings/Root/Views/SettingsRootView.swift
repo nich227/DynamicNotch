@@ -21,7 +21,6 @@ struct SettingsRootView: View {
     let notchEventCoordinator: NotchEventCoordinator
     let bluetoothViewModel: BluetoothViewModel
     let wifiViewModel: WifiViewModel
-    let vpnViewModel: VpnViewModel
     let nowPlayingViewModel: NowPlayingViewModel
     let timerViewModel: TimerViewModel
     let lockScreenManager: LockScreenManager
@@ -60,7 +59,6 @@ struct SettingsRootView: View {
             notchEventCoordinator: container.notchEventCoordinator,
             bluetoothViewModel: container.bluetoothViewModel,
             wifiViewModel: container.wifiViewModel,
-            vpnViewModel: container.vpnViewModel,
             nowPlayingViewModel: container.nowPlayingViewModel,
             timerViewModel: container.timerViewModel,
             lockScreenManager: container.lockScreenManager
@@ -74,7 +72,6 @@ struct SettingsRootView: View {
         notchEventCoordinator: NotchEventCoordinator,
         bluetoothViewModel: BluetoothViewModel,
         wifiViewModel: WifiViewModel,
-        vpnViewModel: VpnViewModel,
         nowPlayingViewModel: NowPlayingViewModel,
         timerViewModel: TimerViewModel,
         lockScreenManager: LockScreenManager
@@ -85,7 +82,6 @@ struct SettingsRootView: View {
         self.notchEventCoordinator = notchEventCoordinator
         self.bluetoothViewModel = bluetoothViewModel
         self.wifiViewModel = wifiViewModel
-        self.vpnViewModel = vpnViewModel
         self.nowPlayingViewModel = nowPlayingViewModel
         self.timerViewModel = timerViewModel
         self.lockScreenManager = lockScreenManager
@@ -96,7 +92,6 @@ struct SettingsRootView: View {
             bluetoothViewModel: bluetoothViewModel,
             powerService: powerService,
             wifiViewModel: wifiViewModel,
-            vpnViewModel: vpnViewModel,
             nowPlayingViewModel: nowPlayingViewModel,
             timerViewModel: timerViewModel,
             lockScreenManager: lockScreenManager

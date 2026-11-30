@@ -11,7 +11,6 @@ enum NotchContentPriority {
         case timer
         case calendar
         case screenRecording
-        case vpn
 
         var id: String { rawValue }
 
@@ -33,8 +32,6 @@ enum NotchContentPriority {
                 NotchContentPriority.calendar
             case .screenRecording:
                 NotchContentPriority.screenRecording
-            case .vpn:
-                NotchContentPriority.vpn
             }
         }
         
@@ -56,8 +53,6 @@ enum NotchContentPriority {
                 "settings.notch.priorities.row.screenRecording"
             case .calendar:
                 "settings.notch.priorities.row.calendar"
-            case .vpn:
-                "settings.notch.priorities.row.vpn"
             }
         }
         
@@ -79,8 +74,6 @@ enum NotchContentPriority {
                 return "record.circle"
             case .calendar:
                 return "calendar"
-            case .vpn:
-                return "network.badge.shield.half.filled"
             }
         }
         
@@ -102,8 +95,6 @@ enum NotchContentPriority {
                     .red
             case .calendar:
                     .blue
-            case .vpn:
-                    .blue
             }
         }
     }
@@ -113,7 +104,6 @@ enum NotchContentPriority {
     static let configurableKeys: [Key] = [
         .focus,
         .hotspot,
-        .vpn,
         .timer,
         .trayActive,
         .airDropTransferActive,
@@ -125,7 +115,6 @@ enum NotchContentPriority {
     static let `default` = 0
     static let focus = 1
     static let hotspot = 2
-    static let vpn = 3
     static let timer = 4
     static let trayActive = 6
     static let airDropTransferActive = 7

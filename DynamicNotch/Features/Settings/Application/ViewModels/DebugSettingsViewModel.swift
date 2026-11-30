@@ -58,7 +58,6 @@ final class DebugSettingsViewModel: ObservableObject {
     private let bluetoothViewModel: BluetoothViewModel
     private let powerService: PowerService
     private let wifiViewModel: WifiViewModel
-    private let vpnViewModel: VpnViewModel
     private let timerViewModel: TimerViewModel
     private let nowPlayingViewModel: NowPlayingViewModel
     private let lockScreenManager: LockScreenManager
@@ -75,7 +74,6 @@ final class DebugSettingsViewModel: ObservableObject {
         bluetoothViewModel: BluetoothViewModel,
         powerService: PowerService,
         wifiViewModel: WifiViewModel,
-        vpnViewModel: VpnViewModel,
         timerViewModel: TimerViewModel,
         settingsViewModel: SettingsViewModel,
         nowPlayingViewModel: NowPlayingViewModel,
@@ -86,7 +84,6 @@ final class DebugSettingsViewModel: ObservableObject {
         self.bluetoothViewModel = bluetoothViewModel
         self.powerService = powerService
         self.wifiViewModel = wifiViewModel
-        self.vpnViewModel = vpnViewModel
         self.timerViewModel = timerViewModel
         self.settingsViewModel = settingsViewModel
         self.nowPlayingViewModel = nowPlayingViewModel
@@ -105,27 +102,6 @@ final class DebugSettingsViewModel: ObservableObject {
 
     func triggerNoInternetConnectionPreview() {
         notchEventCoordinator.handleWifiEvent(.noInternetConnection)
-    }
-
-    func triggerVPNPreview() {
-        applyVPNPreviewState()
-        UserDefaults.standard.set(false, forKey: "debug.vpn.mockThreeDigitTimer")
-        NotificationCenter.default.post(name: NSNotification.Name("debug.vpn.mockChanged"), object: nil)
-        notchEventCoordinator.handleVpnEvent(.vpnConnected)
-    }
-
-    func triggerVPNLongTimerPreview() {
-        applyVPNLongTimerPreviewState()
-        UserDefaults.standard.set(true, forKey: "debug.vpn.mockThreeDigitTimer")
-        NotificationCenter.default.post(name: NSNotification.Name("debug.vpn.mockChanged"), object: nil)
-        notchEventCoordinator.handleVpnEvent(.vpnConnected)
-    }
-
-    func triggerVPNDisconnectedPreview() {
-        applyVPNDisconnectedPreviewState()
-        UserDefaults.standard.set(false, forKey: "debug.vpn.mockThreeDigitTimer")
-        NotificationCenter.default.post(name: NSNotification.Name("debug.vpn.mockChanged"), object: nil)
-        notchEventCoordinator.handleVpnEvent(.vpnDisconnected)
     }
 
     func triggerChargingPreview() {
@@ -304,8 +280,6 @@ final class DebugSettingsViewModel: ObservableObject {
         isLockScreenPreviewEnabled = false
         hideDragAndDropTargetPreviews()
         notchViewModel.hideTemporaryNotification()
-        UserDefaults.standard.set(false, forKey: "debug.vpn.mockThreeDigitTimer")
-        NotificationCenter.default.post(name: NSNotification.Name("debug.vpn.mockChanged"), object: nil)
     }
 
     private func setupPreviewBindings() {
@@ -513,7 +487,6 @@ final class DebugSettingsViewModel: ObservableObject {
                     id: NotchContentRegistry.DebugSequence.noInternet,
                     duration: 5
                 )
-                try await self.playVPNPreview()
                 try await self.playChargingPreview()
                 try await self.playLowPowerPreview()
                 try await self.playFullBatteryPreview()
@@ -669,18 +642,6 @@ final class DebugSettingsViewModel: ObservableObject {
                 applicationSettings: settingsViewModel.application
             ),
             id: NotchContentRegistry.DebugSequence.bluetooth,
-            duration: 5
-        )
-    }
-
-    private func playVPNPreview() async throws {
-        applyVPNPreviewState()
-        try await playTemporaryPreview(
-            VpnActiveNotchContent(
-                vpnViewModel: vpnViewModel,
-                notchViewModel: notchViewModel
-            ),
-            id: NotchContentRegistry.DebugSequence.vpn,
             duration: 5
         )
     }
@@ -983,26 +944,6 @@ final class DebugSettingsViewModel: ObservableObject {
         bluetoothViewModel.deviceName = "AirPods Pro"
         bluetoothViewModel.batteryLevel = 76
         bluetoothViewModel.deviceType = .airpodsPro
-    }
-
-    private func applyVPNPreviewState() {
-        vpnViewModel.vpnConnected = true
-        vpnViewModel.vpnName = "WireGuard Tunnel"
-        vpnViewModel.vpnConnectedAt = .now.addingTimeInterval(-513)
-    }
-
-    private func applyVPNLongTimerPreviewState() {
-        vpnViewModel.vpnConnected = true
-        vpnViewModel.vpnName = "WireGuard Tunnel"
-        vpnViewModel.vpnConnectedAt = .now.addingTimeInterval(-6120)
-    }
-
-    private func applyVPNDisconnectedPreviewState() {
-        vpnViewModel.vpnConnected = false
-        vpnViewModel.vpnName = ""
-        vpnViewModel.vpnConnectedAt = nil
-        vpnViewModel.lastVpnName = "WireGuard Tunnel"
-        vpnViewModel.lastVpnBundleID = "com.wireguard.macos"
     }
 
     private func applyChargingPreviewState() {

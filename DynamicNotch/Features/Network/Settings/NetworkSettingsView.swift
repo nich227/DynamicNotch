@@ -40,20 +40,6 @@ struct NetworkSettingsView: View {
                 isOn: $connectivitySettings.isHotspotLiveActivityEnabled,
                 accessibilityIdentifier: "settings.activities.live.hotspot"
             )
-            
-            Divider()
-                .opacity(0.6)
-                .padding(.leading, 43)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
-            
-            SettingsToggleRow(
-                title: "settings.network.vpnLiveActivity.title",
-                description: "settings.network.vpnLiveActivity.desc",
-                systemImage: "network.badge.shield.half.filled",
-                color: .blue,
-                isOn: $connectivitySettings.isVpnLiveActivityEnabled,
-                accessibilityIdentifier: "settings.activities.live.vpn"
-            )
         }
     }
     

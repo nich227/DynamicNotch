@@ -195,7 +195,7 @@ final class StoredDefaultTests: XCTestCase {
 
     func testStoredPriorityOverrideForUnknownActivityIsIgnored() {
         testDefaults.set(
-            ["download": 9, NotchContentPriority.Key.timer.rawValue: 12],
+            ["download": 9, "vpn": 5, NotchContentPriority.Key.timer.rawValue: 12],
             forKey: GeneralSettingsStorage.Keys.notchContentPriorityOverrides
         )
 
@@ -207,5 +207,6 @@ final class StoredDefaultTests: XCTestCase {
 
     func testStoredSelectionOfUnknownSettingsSectionFallsBackToGeneral() {
         XCTAssertEqual(SettingsRootViewModel.Section.initialSelection(storedValue: "downloads"), .general)
+        XCTAssertEqual(SettingsRootViewModel.Section.initialSelection(storedValue: "vpn"), .general)
     }
 }

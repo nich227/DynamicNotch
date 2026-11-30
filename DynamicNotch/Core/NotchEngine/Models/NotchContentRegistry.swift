@@ -51,14 +51,6 @@ enum NotchContentRegistry {
         static let bluetooth = NotchContentDescriptor(id: "bluetooth.connected")
     }
     
-    enum Vpn {
-        static let vpn = NotchContentDescriptor(
-            id: "vpn.active",
-            priorityKey: .vpn
-        )
-        static let disconnected = NotchContentDescriptor(id: "vpn.disconnected")
-    }
-
     enum Media {
         static let nowPlaying = NotchContentDescriptor(
             id: "nowPlaying",
@@ -205,8 +197,6 @@ enum NotchContentRegistry {
         static let combinedDrop = id(DragAndDrop.combined.id)
         static let trayActive = id(DragAndDrop.trayActive.id)
         static let bluetooth = id(Bluetooth.bluetooth.id)
-        static let vpn = id(Vpn.vpn.id)
-        static let vpnDisconnected = id(Vpn.disconnected.id)
         static let noInternet = id(Wifi.noInternet.id)
         static let charging = id("charger")
         static let lowPower = id("lowPower")

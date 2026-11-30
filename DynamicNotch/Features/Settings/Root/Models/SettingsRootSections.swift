@@ -77,7 +77,6 @@ extension SettingsRootViewModel {
     
         case network
         static var wifi: Section { .network }
-        static var vpn: Section { .network }
         case bluetooth
         case focus
         case battery
@@ -167,7 +166,7 @@ extension SettingsRootViewModel {
                 return .drop
             case "temporaryActivity":
                 return .battery
-            case "hotspot", "wifi", "vpn", "network":
+            case "hotspot", "wifi", "network":
                 return .network
             case "calendar", "events":
                 return .calendar
@@ -367,7 +366,7 @@ private enum SettingsSectionCatalog {
                 titleKey: "settings.section.network.title",
                 fallbackTitle: "Network",
                 subtitleKey: "settings.section.network.subtitle",
-                fallbackSubtitle: "Wi-Fi, Personal Hotspot, and VPN connection settings.",
+                fallbackSubtitle: "Wi-Fi and Personal Hotspot connection settings.",
                 systemImage: "network",
                 imageName: nil,
                 tint: .blue,

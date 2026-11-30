@@ -5,7 +5,6 @@ final class NotchConnectivityEventsHandler {
     private let notchViewModel: NotchViewModel
     private let bluetoothViewModel: BluetoothViewModel
     private let wifiViewModel: WifiViewModel
-    private let vpnViewModel: VpnViewModel
     private let settingsViewModel: SettingsViewModel
 
     private var hotspotTask: Task<Void, Never>?
@@ -16,14 +15,12 @@ final class NotchConnectivityEventsHandler {
         notchViewModel: NotchViewModel,
         bluetoothViewModel: BluetoothViewModel,
         wifiViewModel: WifiViewModel,
-        vpnViewModel: VpnViewModel,
         settingsViewModel: SettingsViewModel,
         wifiEventDelay: TimeInterval = 5.0
     ) {
         self.notchViewModel = notchViewModel
         self.bluetoothViewModel = bluetoothViewModel
         self.wifiViewModel = wifiViewModel
-        self.vpnViewModel = vpnViewModel
         self.settingsViewModel = settingsViewModel
         self.wifiEventDelay = wifiEventDelay
     }
@@ -109,24 +106,6 @@ final class NotchConnectivityEventsHandler {
 
         case .hotspotHide:
             notchViewModel.send(.hideLiveActivity(id: NotchContentRegistry.Wifi.hotspot.id))
-        }
-    }
-
-    func handleVpn(_ event: VpnEvent) {
-        switch event {
-        case .vpnConnected:
-            guard settingsViewModel.isLiveActivityEnabled(.vpn) else { return }
-            guard !settingsViewModel.isVpnSettingsTabActive else { return }
-            notchViewModel.send(
-                .showLiveActivity(
-                    VpnActiveNotchContent(
-                        vpnViewModel: vpnViewModel,
-                        notchViewModel: notchViewModel
-                    )
-                )
-            )
-        case .vpnDisconnected:
-            notchViewModel.send(.hideLiveActivity(id: NotchContentRegistry.Vpn.vpn.id))
         }
     }
 }
