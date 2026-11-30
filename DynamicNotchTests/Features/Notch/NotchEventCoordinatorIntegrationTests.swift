@@ -124,6 +124,52 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         }
     }
 
+    func testHotspotHidesWhenTheInternetDropsAtTheSameTime() async {
+        let context = makeContext(wifiEventDelay: 0.05)
+
+        context.coordinator.handleWifiEvent(.hotspotActive)
+
+        await assertEventually {
+            await MainActor.run { context.notchViewModel.notchModel.liveActivityContent?.id == NotchContentRegistry.Wifi.hotspot.id }
+        }
+
+        // A hotspot that goes out of range ends, and the connection drops a moment later.
+        context.coordinator.handleWifiEvent(.hotspotHide)
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+
+        await assertEventually {
+            await MainActor.run { context.notchViewModel.notchModel.liveActivityContent == nil }
+        }
+    }
+
+    func testLaterHotspotEventReplacesAWaitingOne() async {
+        let context = makeContext(wifiEventDelay: 0.05)
+
+        context.coordinator.handleWifiEvent(.hotspotActive)
+        context.coordinator.handleWifiEvent(.hotspotHide)
+
+        try? await Task.sleep(nanoseconds: 200_000_000)
+
+        let content = await MainActor.run { context.notchViewModel.notchModel.liveActivityContent }
+        XCTAssertNil(content)
+    }
+
+    func testNoInternetNoticeStillShowsWhenAHotspotEventFollows() async {
+        let context = makeContext(wifiEventDelay: 0.05)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+        context.coordinator.handleWifiEvent(.hotspotHide)
+
+        await assertEventually {
+            await MainActor.run {
+                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Wifi.noInternet.id
+            }
+        }
+    }
+
     func testVpnEventsShowAndHideLiveActivity() async {
         let context = makeContext()
 

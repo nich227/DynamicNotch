@@ -8,7 +8,8 @@ final class NotchConnectivityEventsHandler {
     private let vpnViewModel: VpnViewModel
     private let settingsViewModel: SettingsViewModel
 
-    private var wifiTask: Task<Void, Never>?
+    private var hotspotTask: Task<Void, Never>?
+    private var internetTask: Task<Void, Never>?
     var wifiEventDelay: TimeInterval
 
     init(
@@ -28,8 +29,10 @@ final class NotchConnectivityEventsHandler {
     }
 
     func cancelPendingWifiEvents() {
-        wifiTask?.cancel()
-        wifiTask = nil
+        hotspotTask?.cancel()
+        hotspotTask = nil
+        internetTask?.cancel()
+        internetTask = nil
     }
 
     func handleBluetooth(_ event: BluetoothEvent) {
@@ -49,9 +52,22 @@ final class NotchConnectivityEventsHandler {
         }
     }
 
+    /// A hotspot event replaces only a waiting hotspot event, and an internet event replaces only a waiting internet
+    /// event. A hotspot that ends usually takes the connection with it, and the internet event must not cancel the
+    /// hide.
     func handleWifi(_ event: WifiEvent) {
-        wifiTask?.cancel()
-        wifiTask = Task { @MainActor [weak self] in
+        switch event {
+        case .hotspotActive, .hotspotHide:
+            hotspotTask?.cancel()
+            hotspotTask = delayedWifiTask(for: event)
+        case .noInternetConnection:
+            internetTask?.cancel()
+            internetTask = delayedWifiTask(for: event)
+        }
+    }
+
+    private func delayedWifiTask(for event: WifiEvent) -> Task<Void, Never> {
+        Task { @MainActor [weak self] in
             if let delay = self?.wifiEventDelay, delay > 0 {
                 try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
             }
