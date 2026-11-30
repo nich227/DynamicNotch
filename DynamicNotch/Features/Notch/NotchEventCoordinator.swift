@@ -80,7 +80,7 @@ final class NotchEventCoordinator: ObservableObject {
         screenRecordingResultViewModel: ScreenRecordingResultViewModel? = nil,
         externalDrivesMonitor: ExternalDrivesMonitor,
         wifiEventDelay: TimeInterval = 5.0,
-        wakeGraceDelay: TimeInterval = 20.0
+        wakeGraceDelay: TimeInterval = 10.0
     ) {
         self.notchViewModel = notchViewModel
         self.settingsViewModel = settingsViewModel
@@ -347,6 +347,15 @@ final class NotchEventCoordinator: ObservableObject {
         wifiViewModel.$wifiEvent.compactMap { $0 }
             .sink { [weak self] event in
                 self?.handleWifiEvent(event)
+            }
+            .store(in: &cancellables)
+
+        wifiViewModel.$isInternetAvailable
+            .removeDuplicates()
+            .dropFirst()
+            .filter { $0 }
+            .sink { [weak self] _ in
+                self?.connectivityHandler.handleInternetRestored()
             }
             .store(in: &cancellables)
 

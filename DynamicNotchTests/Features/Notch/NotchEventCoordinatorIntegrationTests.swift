@@ -279,6 +279,69 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         }
     }
 
+    func testNoInternetNoticeClosesWhenTheConnectionReturns() async {
+        let context = makeContext(wifiEventDelay: 0.05)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+        await assertEventually {
+            await MainActor.run {
+                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Wifi.noInternet.id
+            }
+        }
+
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = true
+        }
+
+        await assertEventually {
+            await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent == nil }
+        }
+    }
+
+    func testConnectionReturningCancelsAWaitingNoInternetEvent() async {
+        let context = makeContext(wifiEventDelay: 0.4)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = true
+            // The connection drops again, and no new event follows in this test.
+            context.wifiViewModel.isInternetAvailable = false
+        }
+        try? await Task.sleep(nanoseconds: 700_000_000)
+
+        let notification = await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent }
+        XCTAssertNil(notification)
+    }
+
+    func testConnectionReturningLeavesAnotherNotificationAlone() async {
+        let context = makeContext()
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+        }
+
+        context.coordinator.handleHudEvent(.volume(72))
+        await assertEventually {
+            await MainActor.run {
+                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.HUD.system.id
+            }
+        }
+
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = true
+        }
+        try? await Task.sleep(nanoseconds: 100_000_000)
+
+        let notification = await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent }
+        XCTAssertEqual(notification?.id, NotchContentRegistry.HUD.system.id)
+    }
+
     func testHotspotEventsDoNotWaitForTheWakeGrace() async {
         let context = makeContext(wifiEventDelay: 0.05, wakeGraceDelay: 30)
         await MainActor.run {

@@ -11,7 +11,8 @@ import CoreWLAN
 
 final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
     private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "WifiMonitorQueue")
+    private let queue: DispatchQueue
+    private let internetChecker: InternetAvailabilityChecker
     private let hotspotBatteryMonitor = HotspotBatteryMonitor.shared
     
     var onStatusChange: ((_ wifi: Bool, _ hotspot: Bool) -> Void)?
@@ -24,7 +25,19 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
     }
 
     override init() {
+        let queue = DispatchQueue(label: "WifiMonitorQueue")
+        self.queue = queue
+        self.internetChecker = InternetAvailabilityChecker(
+            probe: AppleInternetProbe(callbackQueue: queue),
+            schedule: { delay, work in
+                queue.asyncAfter(deadline: .now() + delay, execute: work)
+            }
+        )
         super.init()
+        internetChecker.onChange = { [weak self] _ in
+            guard let self else { return }
+            self.updateStatus(path: self.monitor.currentPath)
+        }
         hotspotBatteryMonitor.onBatteryLevelChange = { [weak self] level in
             print("[WifiMonitor] Received onBatteryLevelChange: \(level)%")
             self?.onHotspotBatteryChange?(level)
@@ -51,6 +64,8 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
 
     private func updateStatus(path: NWPath) {
         let hasInternetConnection = path.status == .satisfied
+        internetChecker.update(isConnected: hasInternetConnection)
+        let isInternetAvailable = hasInternetConnection && internetChecker.isAvailable
         let isWifi = hasInternetConnection && path.usesInterfaceType(.wifi)
         
         let isTether = isConnectedToTetherDevice()
@@ -70,7 +85,7 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
         DispatchQueue.main.async {
             self.currentWiFiName = wifiName
             self.currentWiFiSignalLevel = wifiSignalLevel
-            self.isInternetAvailable = hasInternetConnection
+            self.isInternetAvailable = isInternetAvailable
             self.onStatusChange?(isWifi && !isHotspot, isHotspot)
         }
     }
@@ -86,6 +101,9 @@ final class WifiMonitor: NSObject, WifiMonitoring, CWEventDelegate {
 
         hotspotBatteryMonitor.stopBrowsing()
         hotspotBatteryMonitor.resetBatteryLevel()
+        queue.async { [internetChecker] in
+            internetChecker.stop()
+        }
         monitor.pathUpdateHandler = nil
         monitor.cancel()
     }

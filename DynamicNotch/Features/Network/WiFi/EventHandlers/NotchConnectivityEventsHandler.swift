@@ -25,7 +25,7 @@ final class NotchConnectivityEventsHandler {
         wifiViewModel: WifiViewModel,
         settingsViewModel: SettingsViewModel,
         wifiEventDelay: TimeInterval = 5.0,
-        wakeGraceDelay: TimeInterval = 20.0
+        wakeGraceDelay: TimeInterval = 10.0
     ) {
         self.notchViewModel = notchViewModel
         self.bluetoothViewModel = bluetoothViewModel
@@ -42,6 +42,17 @@ final class NotchConnectivityEventsHandler {
     private func remainingWakeGrace(at date: Date = Date()) -> TimeInterval {
         guard let lastWakeDate else { return 0 }
         return max(0, wakeGraceDelay - date.timeIntervalSince(lastWakeDate))
+    }
+
+    /// The "no internet" notice has no time limit, so it closes here when the connection is back.
+    func handleInternetRestored() {
+        internetTask?.cancel()
+        internetTask = nil
+
+        guard notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Wifi.noInternet.id else {
+            return
+        }
+        notchViewModel.hideTemporaryNotification()
     }
 
     func cancelPendingWifiEvents() {
