@@ -217,6 +217,81 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         XCTAssertNil(notification)
     }
 
+    func testNoInternetNoticeWaitsForTheWakeGrace() async {
+        let context = makeContext(wifiEventDelay: 0.05, wakeGraceDelay: 0.8)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+            context.coordinator.handleSystemWake()
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+
+        try? await Task.sleep(nanoseconds: 350_000_000)
+        let early = await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent }
+        XCTAssertNil(early)
+
+        await assertEventually(timeout: 3.0) {
+            await MainActor.run {
+                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Wifi.noInternet.id
+            }
+        }
+    }
+
+    func testNoInternetNoticeIsSkippedWhenTheConnectionReturnsDuringTheWakeGrace() async {
+        let context = makeContext(wifiEventDelay: 0.05, wakeGraceDelay: 0.8)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+            context.coordinator.handleSystemWake()
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = true
+        }
+        try? await Task.sleep(nanoseconds: 1_200_000_000)
+
+        let notification = await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent }
+        XCTAssertNil(notification)
+    }
+
+    func testWakeDuringTheWaitStartsTheGrace() async {
+        let context = makeContext(wifiEventDelay: 0.3, wakeGraceDelay: 1.0)
+        await MainActor.run {
+            context.wifiViewModel.isInternetAvailable = false
+        }
+
+        context.coordinator.handleWifiEvent(.noInternetConnection)
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        await MainActor.run {
+            context.coordinator.handleSystemWake()
+        }
+
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        let early = await MainActor.run { context.notchViewModel.notchModel.temporaryNotificationContent }
+        XCTAssertNil(early)
+
+        await assertEventually(timeout: 3.0) {
+            await MainActor.run {
+                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Wifi.noInternet.id
+            }
+        }
+    }
+
+    func testHotspotEventsDoNotWaitForTheWakeGrace() async {
+        let context = makeContext(wifiEventDelay: 0.05, wakeGraceDelay: 30)
+        await MainActor.run {
+            context.coordinator.handleSystemWake()
+        }
+
+        context.coordinator.handleWifiEvent(.hotspotActive)
+
+        await assertEventually {
+            await MainActor.run { context.notchViewModel.notchModel.liveActivityContent?.id == NotchContentRegistry.Wifi.hotspot.id }
+        }
+    }
+
     func testWifiEventDelaysExecutionByConfiguredDelay() async {
         let context = makeContext(wifiEventDelay: 0.1)
 
@@ -689,7 +764,8 @@ private extension NotchEventCoordinatorIntegrationTests {
         trayLiveActivityEnabled: Bool = true,
         noInternetTemporaryActivityEnabled: Bool = true,
         focusOnAutoHideEnabled: Bool = true,
-        wifiEventDelay: TimeInterval = 0.01
+        wifiEventDelay: TimeInterval = 0.01,
+        wakeGraceDelay: TimeInterval = 20
     ) -> TestContext {
         UserDefaults.standard.set(false, forKey: "isLaunchAtLoginEnabled")
         UserDefaults.standard.set(0, forKey: "notchWidth")
@@ -759,7 +835,8 @@ private extension NotchEventCoordinatorIntegrationTests {
             localTimerViewModel: localTimerViewModel,
             calendarViewModel: calendarViewModel,
             externalDrivesMonitor: ExternalDrivesMonitor(),
-            wifiEventDelay: wifiEventDelay
+            wifiEventDelay: wifiEventDelay,
+            wakeGraceDelay: wakeGraceDelay
         )
         let cancellables = Set<AnyCancellable>()
 

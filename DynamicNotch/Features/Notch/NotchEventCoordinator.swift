@@ -79,7 +79,8 @@ final class NotchEventCoordinator: ObservableObject {
         screenshotViewModel: ScreenshotViewModel? = nil,
         screenRecordingResultViewModel: ScreenRecordingResultViewModel? = nil,
         externalDrivesMonitor: ExternalDrivesMonitor,
-        wifiEventDelay: TimeInterval = 5.0
+        wifiEventDelay: TimeInterval = 5.0,
+        wakeGraceDelay: TimeInterval = 20.0
     ) {
         self.notchViewModel = notchViewModel
         self.settingsViewModel = settingsViewModel
@@ -103,7 +104,8 @@ final class NotchEventCoordinator: ObservableObject {
             bluetoothViewModel: bluetoothViewModel,
             wifiViewModel: wifiViewModel,
             settingsViewModel: settingsViewModel,
-            wifiEventDelay: wifiEventDelay
+            wifiEventDelay: wifiEventDelay,
+            wakeGraceDelay: wakeGraceDelay
         )
         self.powerHandler = NotchPowerEventsHandler(
             notchViewModel: notchViewModel,
@@ -263,6 +265,10 @@ final class NotchEventCoordinator: ObservableObject {
         connectivityHandler.handleBluetooth(event)
     }
 
+    func handleSystemWake() {
+        connectivityHandler.handleSystemWake()
+    }
+
     func handleWifiEvent(_ event: WifiEvent) {
         guard !isOnboardingActive else { return }
         connectivityHandler.handleWifi(event)
@@ -341,6 +347,13 @@ final class NotchEventCoordinator: ObservableObject {
         wifiViewModel.$wifiEvent.compactMap { $0 }
             .sink { [weak self] event in
                 self?.handleWifiEvent(event)
+            }
+            .store(in: &cancellables)
+
+        NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didWakeNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.handleSystemWake()
             }
             .store(in: &cancellables)
 
