@@ -4002,28 +4002,6 @@
         }
       }
     },
-    "settings.focus.liveActivity.desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a live activity while Focus mode is enabled."
-          }
-        }
-      }
-    },
-    "settings.focus.liveActivity.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Focus live activity"
-          }
-        }
-      }
-    },
     "settings.focus.offActivity.desc": {
       "extractionState": "manual",
       "localizations": {
@@ -4064,6 +4042,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Focus off duration"
+          }
+        }
+      }
+    },
+    "settings.focus.onActivity.desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a live activity while Focus mode is enabled."
+          }
+        }
+      }
+    },
+    "settings.focus.onActivity.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus on activity"
           }
         }
       }

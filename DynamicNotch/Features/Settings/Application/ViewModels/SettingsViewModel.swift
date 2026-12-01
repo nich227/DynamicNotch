@@ -25,7 +25,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
 
     enum LiveActivityPreference {
         case hotspot
-        case focus
         case nowPlaying
         case lockScreen
         case drop
@@ -245,11 +244,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         set { connectivity.isHotspotLiveActivityEnabled = newValue }
     }
 
-    var isFocusLiveActivityEnabled: Bool {
-        get { connectivity.isFocusLiveActivityEnabled }
-        set { connectivity.isFocusLiveActivityEnabled = newValue }
-    }
-
     var isNowPlayingLiveActivityEnabled: Bool {
         get { mediaAndFiles.isNowPlayingLiveActivityEnabled }
         set { mediaAndFiles.isNowPlayingLiveActivityEnabled = newValue }
@@ -324,8 +318,6 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         switch preference {
         case .hotspot:
             return connectivity.isHotspotLiveActivityEnabled
-        case .focus:
-            return connectivity.isFocusLiveActivityEnabled
         case .nowPlaying:
             return mediaAndFiles.isNowPlayingLiveActivityEnabled
         case .lockScreen:
@@ -363,7 +355,7 @@ final class SettingsViewModel: ObservableObject, NotchSettingsProviding {
         case .bluetooth:
             return connectivity.isBluetoothTemporaryActivityEnabled
         case .focusOn:
-            return connectivity.isFocusOnAutoHideEnabled
+            return connectivity.isFocusOnTemporaryActivityEnabled
         case .focusOff:
             return connectivity.isFocusOffTemporaryActivityEnabled
         case .notchSize:
