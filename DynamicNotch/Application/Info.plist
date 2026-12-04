@@ -14,5 +14,7 @@
 	<string>J738+7c1bku8w2gE0vCgGBqh6ZVCVAC9oPlkh6s6QBU=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>600</integer>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
 </dict>
 </plist>
