@@ -9919,6 +9919,17 @@
         }
       }
     },
+    "settings.nowPlaying.sourceFilter.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No active sources"
+          }
+        }
+      }
+    },
     "settings.about.copyright": {
       "localizations": {
         "en": {
