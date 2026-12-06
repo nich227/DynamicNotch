@@ -27,6 +27,9 @@ struct NotchModel: Equatable {
     /// Currently active persistent Live Activity (Apple: ongoing `Activity<Attributes>` content).
     var liveActivityContent: NotchContentProtocol? = nil
 
+    /// Secondary active Live Activity displayed in a detached minimal circle when multiple activities are active.
+    var secondaryLiveActivityContent: NotchContentProtocol? = nil
+
     /// Currently active transient alert or HUD notification (Apple: transient Dynamic Island alert/banner).
     /// When present, this content takes visual precedence over the ongoing Live Activity.
     var alertContent: NotchContentProtocol? = nil
@@ -85,7 +88,12 @@ struct NotchModel: Equatable {
         }
 
         if isDynamicIsland {
-            return dynamicIslandSize { content.compactDynamicIslandSize(baseWidth: $0, baseHeight: $1) }
+            let fullSize = dynamicIslandSize { content.compactDynamicIslandSize(baseWidth: $0, baseHeight: $1) }
+            if secondaryLiveActivityContent != nil && alertContent == nil {
+                let extraWidth = max(0, fullSize.width - baseWidth)
+                return CGSize(width: baseWidth + extraWidth * 0.5, height: fullSize.height)
+            }
+            return fullSize
         }
         return content.compactSize(baseWidth: baseWidth, baseHeight: baseHeight)
     }
@@ -200,6 +208,7 @@ struct NotchModel: Equatable {
 
     static func == (lhs: NotchModel, rhs: NotchModel) -> Bool {
         lhs.content?.id == rhs.content?.id &&
+        lhs.secondaryLiveActivityContent?.id == rhs.secondaryLiveActivityContent?.id &&
         lhs.isExpanded == rhs.isExpanded &&
         lhs.baseWidth == rhs.baseWidth &&
         lhs.baseHeight == rhs.baseHeight &&
