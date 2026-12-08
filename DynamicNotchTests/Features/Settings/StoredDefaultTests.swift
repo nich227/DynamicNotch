@@ -135,8 +135,8 @@ final class StoredDefaultTests: XCTestCase {
         XCTAssertEqual(store.brightnessHUDDuration, 5)
         XCTAssertEqual(testDefaults.integer(forKey: GeneralSettingsStorage.Keys.brightnessHUDDuration), 5)
 
-        store.hudStyle = .minimal
-        XCTAssertEqual(testDefaults.string(forKey: GeneralSettingsStorage.Keys.hudStyle), HudStyle.minimal.rawValue)
+        store.hudStyle = .expanded
+        XCTAssertEqual(testDefaults.string(forKey: GeneralSettingsStorage.Keys.hudStyle), HudStyle.expanded.rawValue)
     }
 
     func testBatterySettingsStoreDefaultsAndClamping() {
@@ -188,8 +188,7 @@ final class StoredDefaultTests: XCTestCase {
     func testConnectivitySettingsStoreDefaults() {
         let store = ConnectivitySettingsStore(defaults: testDefaults)
 
-        XCTAssertTrue(store.isFocusLiveActivityEnabled)
-        XCTAssertTrue(store.isFocusOnAutoHideEnabled)
+        XCTAssertTrue(store.isFocusOnTemporaryActivityEnabled)
         XCTAssertEqual(store.focusOnTemporaryActivityDuration, 3)
     }
 

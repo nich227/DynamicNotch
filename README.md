@@ -31,8 +31,8 @@
 
 ## What it does
 
-- Live activities include Now Playing controls, artwork, and an audio visualizer. They also include AirDrop, timers, a screen recording indicator, Focus, Personal Hotspot, and lock screen media.
-- Temporary alerts cover battery charging, low battery, and full battery. They also cover Bluetooth connections, Wi-Fi, and Focus turning off.
+- Live activities include Now Playing controls, artwork, and an audio visualizer. They also include AirDrop, timers, a screen recording indicator, Personal Hotspot, and lock screen media. On a display without a notch, a second live activity shows in a bubble next to the island.
+- Temporary alerts cover battery charging, low battery, and full battery. They also cover Bluetooth connections, Wi-Fi, and Focus turning on and off.
 - Gestures let you click, hover, or press and hold to expand. Swipe up to hide an activity and down to restore it.
 - Motion uses spring animations that stretch and settle like the Dynamic Island on iPhone.
 - On an external monitor, an iMac, a Mac mini, or an older MacBook, the app draws a floating capsule instead of a notch.

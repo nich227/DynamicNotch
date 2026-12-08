@@ -644,23 +644,21 @@ final class NotchEngine: ObservableObject {
     /// Replaces the current live activity with the next one in a single animation, so the island does
     /// not appear empty between the two activities.
     private func swapLiveContentTransition(to content: NotchContentProtocol) async {
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            guard !isTransitioning else {
-                continuation.resume()
-                return
-            }
+        let wasExpanded = notchModel.isLiveActivityExpanded
 
-            isTransitioning = true
-            let wasExpanded = notchModel.isLiveActivityExpanded
-            DispatchQueue.main.async {
+        performTransition(
+            customDelay: 0,
+            hide: {},
+            show: { [weak self] in
+                guard let self else { return }
                 withAnimation(wasExpanded ? self.animations.collapseLiveActivity : self.animations.showContent) {
                     self.notchModel.isLiveActivityExpanded = false
                     self.notchModel.liveActivityContent = content
+                    self.syncSecondaryLiveActivity()
                 }
-                self.isTransitioning = false
-                continuation.resume()
             }
-        }
+        )
+        await transitionTask?.value
     }
 
     private func showTemporaryTransition(_ content: NotchContentProtocol, duration: TimeInterval) async {

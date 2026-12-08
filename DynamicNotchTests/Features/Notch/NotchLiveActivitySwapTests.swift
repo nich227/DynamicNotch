@@ -87,6 +87,24 @@ final class NotchLiveActivitySwapTests: XCTestCase {
         XCTAssertFalse(viewModel.notchModel.isLiveActivityExpanded)
     }
 
+    func testASwapKeepsTheOtherActivityAsTheSecondaryOne() async {
+        let (viewModel, _) = makeViewModel()
+        let music = TestNotchContent(id: "music", priority: 8)
+        let timer = TestNotchContent(id: "timer", priority: 4)
+
+        viewModel.send(.showLiveActivity(timer))
+        await assertEventually { await MainActor.run { viewModel.notchModel.liveActivityContent?.id == "timer" } }
+        XCTAssertNil(viewModel.notchModel.secondaryLiveActivityContent)
+
+        viewModel.send(.showLiveActivity(music))
+        await assertEventually { await MainActor.run { viewModel.notchModel.liveActivityContent?.id == "music" } }
+        XCTAssertEqual(viewModel.notchModel.secondaryLiveActivityContent?.id, "timer")
+
+        viewModel.send(.hideLiveActivity(id: "music"))
+        await assertEventually { await MainActor.run { viewModel.notchModel.liveActivityContent?.id == "timer" } }
+        XCTAssertNil(viewModel.notchModel.secondaryLiveActivityContent)
+    }
+
     func testPauseHideDelayAcceptsZeroSeconds() {
         XCTAssertEqual(SettingsStoreBase.pauseHideDelayRange, 0...5)
         XCTAssertEqual(SettingsStoreBase.clampPauseHideDelay(0), 0)
